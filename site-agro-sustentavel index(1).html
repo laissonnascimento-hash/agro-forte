@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte, Futuro Sustentável</title>
+    <style>
+        /* --- ESTILOS NEON ECO-CYBERPUNK --- */
+        :root {
+            --neon-green: #00ff66;
+            --neon-blue: #00e5ff;
+            --neon-gold: #ffc107;
+            --neon-red: #ff3333;
+            --dark-bg: #0a0f0d;
+            --panel-bg: rgba(16, 26, 22, 0.85);
+            --text-color: #e0e6e3;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(rgba(10,15,13,0.85), rgba(10,15,13,0.95)), 
+                        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--neon-green);
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.2);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px var(--neon-green);
+            margin: 0;
+        }
+
+        .container { 
+            max-width: 1000px; 
+            margin: 30px auto; 
+            padding: 20px;
+            flex: 1;
+        }
+
+        /* PAINEL AO VIVO */
+        .live-dashboard {
+            background: var(--panel-bg);
+            padding: 20px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 35px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 255, 102, 0.2);
+            text-align: center;
+        }
+
+        .live-item h4 { color: #8a9992; margin: 0 0 8px 0; font-size: 0.85rem; letter-spacing: 1px; }
+        .live-value { font-size: 1.8rem; font-weight: bold; color: var(--neon-green); text-shadow: 0 0 8px rgba(0, 255, 102, 0.4); }
+        .live-value.dolar { color: var(--neon-gold); text-shadow: 0 0 8px rgba(255, 193, 7, 0.4); }
+        .piscar { animation: blink 1s infinite; display: inline-block; width: 8px; height: 8px; background-color: var(--neon-red); border-radius: 50%; margin-right: 6px; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* MENU INTERATIVO DE ABAS */
+        .agro-menu {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        .menu-btn {
+            flex: 1;
+            padding: 15px;
+            background: #101a16;
+            color: #8a9992;
+            border: 1px solid rgba(0, 255, 102, 0.2);
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .menu-btn.active {
+            background: var(--panel-bg);
+            color: var(--neon-green);
+            border-bottom: 2px solid var(--neon-green);
+            border-top: 1px solid var(--neon-green);
+            box-shadow: 0 -5px 15px rgba(0, 255, 102, 0.1);
+        }
+
+        .conteudo-painel {
+            background: var(--panel-bg);
+            padding: 30px;
+            border-radius: 0 0 16px 16px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(0, 255, 102, 0.2);
+            border-top: none;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .text-line {
+            margin: 10px 0;
+            font-size: 1.05rem;
+            border-bottom: 1px dashed rgba(255,255,255,0.05);
+            padding-bottom: 6px;
+        }
+
+        .extra-content {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(0, 229, 255, 0.05);
+            border-left: 3px solid var(--neon-blue);
+            border-radius: 0 8px 8px 0;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .conteudo-painel h3 {
+            margin-top: 0;
+            color: var(--neon-green);
+            text-shadow: 0 0 5px var(--neon-green);
+        }
+
+        /* BOTÃO INTERNO PARA EXPANDIR TEXTO */
+        .agro-btn-expandir {
+            background: transparent;
+            color: var(--neon-blue);
+            font-weight: bold;
+            font-size: 0.95rem;
+            border: 1px solid var(--neon-blue);
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.1);
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .agro-btn-expandir:hover {
+            color: var(--dark-bg);
+            background-color: var(--neon-blue);
+            box-shadow: 0 0 15px var(--neon-blue);
+            transform: translateY(-2px);
+        }
+
+        /* --- ESTILO DO JOGO --- */
+        .game-header { text-align: center; margin-bottom: 25px; }
+        .game-header h2 { color: var(--neon-green); text-shadow: 0 0 8px rgba(0,255,102,0.3); margin-bottom: 5px; }
+        
+        .painel-game {
+            display: flex; justify-content: space-between; align-items: center;
+            background: #0d1411; color: white; padding: 15px 25px;
+            border-radius: 14px 14px 0 0; font-weight: bold; border: 1px solid rgba(0,255,102,0.2); border-bottom: none;
+        }
+
+        .painel-destaque { color: var(--neon-gold); text-shadow: 0 0 8px var(--neon-gold); }
+
+        #game-area {
+            position: relative; width: 100%; height: 450px;
+            background: linear-gradient(#050d08, #112217); border-radius: 0 0 14px 14px;
+            border: 2px solid rgba(0, 255, 102, 0.3); overflow: hidden; cursor: crosshair;
+            box-shadow: inset 0 0 30px rgba(0, 255, 102, 0.15);
+        }
+
+        #colheitadeira {
+            position: absolute; bottom: 15px; left: 50%;
+            width: 90px; height: 45px; 
+            background: linear-gradient(135deg, #1a3322, #00ff66);
+            border-radius: 6px; transform: translateX(-50%); 
+            border: 2px solid #fff;
+            box-shadow: 0 0 15px var(--neon-green);
+            transition: box-shadow 0.2s, background 0.3s;
+        }
+
+        .escudo-ativo {
+            box-shadow: 0 0 25px 8px var(--neon-blue) !important;
+            background: linear-gradient(135deg, #00e5ff, #00ff66) !important;
+        }
+
+        .semente {
+            position: absolute; width: 16px; height: 16px;
+            background: var(--neon-gold); border-radius: 50%;
+            box-shadow: 0 0 12px var(--neon-gold);
+        }
+
+        .super-soja {
+            position: absolute; width: 22px; height: 22px;
+            background: #e040fb; border-radius: 50%;
+            box-shadow: 0 0 18px #e040fb;
+            animation: pulse 0.8s infinite alternate;
+        }
+
+        .drone-escudo {
+            position: absolute; width: 20px; height: 20px;
+            background: var(--neon-blue); border-radius: 4px;
+            box-shadow: 0 0 15px var(--neon-blue);
+            transform: rotate(45deg);
+        }
+
+        .praga {
+            position: absolute; width: 20px; height: 20px;
+            background: var(--neon-red); border-radius: 3px;
+            box-shadow: 0 0 12px var(--neon-red);
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+        }
+
+        @keyframes pulse { 100% { transform: scale(1.25); filter: brightness(1.2); } }
+
+        .btn-start {
+            display: block; width: 260px; margin: 25px auto; padding: 16px;
+            background: transparent; color: var(--neon-green); 
+            border: 2px solid var(--neon-green); border-radius: 30px; 
+            font-size: 1.1rem; cursor: pointer; font-weight: bold; 
+            letter-spacing: 1px; transition: 0.3s;
+            box-shadow: 0 0 10px rgba(0,255,102,0.1);
+        }
+        .btn-start:hover { background: var(--neon-green); color: var(--dark-bg); box-shadow: 0 0 20px var(--neon-green); }
+
+        #mapa-final {
+            display: none; text-align: center; background: var(--panel-bg); padding: 40px;
+            border-radius: 16px; border: 1px solid var(--neon-green); box-shadow: 0 0 30px rgba(0,255,102,0.2);
+        }
+        .imagem-relatorio { width: 100%; max-width: 800px; border-radius: 12px; margin-bottom: 25px; border: 2px solid var(--neon-green); }
+        .grid-plantio { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin: 20px 0; }
+        .ponto-verde { width: 12px; height: 12px; background: var(--neon-green); border-radius: 2px; box-shadow: 0 0 5px var(--neon-green); }
+
+        /* ESTILO DO RODAPÉ (FOOTER) ABSOLUTO */
+        footer {
+            margin-top: auto;
+            padding: 25px 20px;
+            background: #070c0a;
+            border-top: 2px solid rgba(0, 255, 102, 0.2);
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        @media (max-width: 768px) { 
+            .live-dashboard { flex-direction: column; gap: 15px; } 
+            .agro-menu { flex-direction: column; gap: 2px; }
+            .menu-btn { border-radius: 4px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>AGRO FORTE, FUTURO SUSTENTÁVEL</h1>
+    <p>Onde a inteligência digital encontra a preservação da terra.</p>
+</header>
+
+<div class="container">
+    
+    <div class="live-dashboard">
+        <div class="live-item">
+            <h4><span class="piscar"></span>Mercado Cambial (USD/BRL)</h4>
+            <div class="live-value dolar" id="dolar-valor">Conectando...</div>
+        </div>
+        <div class="live-item">
+            <h4><span class="piscar"></span>Safra Nacional Estimada (Ciclo Atual)</h4>
+            <div class="live-value" id="prod-estimada">Carregando dados...</div>
+        </div>
+    </div>
+
+    <div class="agro-menu">
+        <button class="menu-btn active" onclick="mudarAba('importancia')">1. Importância do Agro</button>
+        <button class="menu-btn" onclick="mudarAba('tecnologia')">2. Tecnologia no Campo</button>
+        <button class="menu-btn" onclick="mudarAba('ambiente')">3. Meio Ambiente</button>
+    </div>
+
+    <div class="conteudo-painel">
+        <div id="importancia" class="tab-content active">
+            <h3>🌱 O Motor Econômico e Alimentar</h3>
+            <div class="text-line">O agronegócio moderno atua como o principal pilar de estabilidade financeira do Brasil, movimentando a economia interna.</div>
+            <div class="text-line">Ele é diretamente responsável por garantir a segurança nutricional e alimentar de bilhões de pessoas ao redor do globo.</div>
+            <div class="text-line">Representando cerca de 25% do PIB nacional, o setor equilibra de forma vital a nossa balança comercial internacional.</div>
+            
+            <button class="agro-btn-expandir" onclick="toggleDados('extra-importancia')">Ver Dados Detalhados ↓</button>
+            
+            <div id="extra-importancia" class="extra-content">
+                <div class="text-line"><strong>Impacto Global:</strong> O Brasil lidera as exportações de complexo soja, carne bovina, aves, café e açúcar, abastecendo mais de 180 países.</div>
+                <div class="text-line"><strong>Geração de Empregos:</strong> Estima-se que 1 a cada 3 trabalhadores brasileiros esteja direta ou indiretamente ligado à cadeia produtiva do agronegócio.</div>
+                <div class="text-line"><strong>Segurança Alimentar:</strong> Com o crescimento populacional previsto para os próximos anos, o ganho contínuo de produtividade vertical do agro se torna indispensável para evitar crises alimentares globais.</div>
+            </div>
+        </div>
+
+        <div id="tecnologia" class="tab-content">
+            <h3>🤖 A Revolução Digital no Campo</h3>
+            <div class="text-line">Drones de alta precisão sobrevoam as plantações mapeando áreas que precisam de atenção em tempo real.</div>
+            <div class="text-line">Sensores inteligentes aplicados no solo evitam o desperdício de água e medem a necessidade exata de nutrientes.</div>
+            <div class="text-line">Maquinários com piloto automático e inteligência artificial maximizam a colheita e reduzem a compactação da terra.</div>
+            
+            <button class="agro-btn-expandir" onclick="toggleDados('extra-tecnologia')">Ver Especificações Técnicas ↓</button>
+            
+            <div id="extra-tecnologia" class="extra-content">
+                <div class="text-line"><strong>Telemetria e IoT:</strong> Computadores de bordo enviam dados de consumo de combustível e rendimento do motor direto para a nuvem dos gestores.</div>
+                <div class="text-line"><strong>Imagens de Satélite (NDVI):</strong> Índices de vegetação obtidos via satélite permitem analisar a saúde clorofílica das folhas e identificar pragas antes do olho humano.</div>
+                <div class="text-line"><strong>Blockchain:</strong> Rastreabilidade ponta a ponta que assegura a procedência ética e a qualidade de grãos e carnes desde a fazenda até a gôndola do supermercado.</div>
+            </div>
+        </div>
+
+        <div id="ambiente" class="tab-content">
+            <h3>🌍 Práticas Verdes de Preservação</h3>
+            <div class="text-line">O Sistema de Plantio Direto mantém a palhada na terra, protegendo os micro-organismos e evitando a erosão.</div>
+            <div class="text-line">A integração Lavoura-Pecuária-Floresta (ILPF) regenera áreas degradadas e ajuda a neutralizar gases de efeito estufa.</div>
+            <div class="text-line">O uso massivo de bioinsumos e defesas biológicas naturais reduz drasticamente a dependência de defensivos químicos.</div>
+            
+            <button class="agro-btn-expandir" onclick="toggleDados('extra-ambiente')">Ver Métricas de Sustentabilidade ↓</button>
+            
+            <div id="extra-ambiente" class="extra-content">
+                <div class="text-line"><strong>Créditos de Carbono:</strong> Produtores que adotam florestas maiores e conservação nativa geram ativos verdes que são negociados globalmente.</div>
+                <div class="text-line"><strong>Código Florestal:</strong> O Brasil possui uma das legislações ambientais mais rígidas do mundo, exigindo Reserva Legal de até 80% das propriedades rurais na Amazônia Legal.</div>
+                <div class="text-line"><strong>Manejo de Água:</strong> Sistemas de irrigação inteligente por gotejamento subterrâneo e reuso de água reduzem o consumo hídrico das fazendas em até 40%.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-header">
+        <h2>Painel de Colheita Autônoma</h2>
+        <p>Controle o sistema de captação. Sementes douradas e roxas geram créditos. Evite os triângulos vermelhos de pragas!</p>
+    </div>
+
+    <div id="game-ui">
+        <div class="painel-game">
+            <span>Fase: <span id="fase" style="color:var(--neon-green)">1</span></span>
+            <span>Créditos: <span id="pontos" class="painel-destaque">0</span></span>
+            <span>Multiplicador: <span id="combo" style="color:var(--neon-blue)">x1</span></span>
+            <span>Integridade: <span id="vidas">❤️❤️❤️</span></span>
+        </div>
+        <div id="game-area">
+            <div id="colheitadeira"></div>
+        </div>
+        <button class="btn-start" id="start-btn" onclick="prepararJogo()">INICIAR CONEXÃO</button>
+    </div>
+
+    <div id="mapa-final">
+        <h2>🟢 DIAGNÓSTICO DA OPERAÇÃO</h2>
+        <img src="https://r.jina.ai/i/440f368037308009bb33e859ec9d6632" alt="Painel Agro Forte" class="imagem-relatorio">
+        <h3 id="msg-final" style="color: var(--neon-green); font-size: 1.5rem;"></h3>
+        <p>Área reflorestada e cultivada com os créditos obtidos:</p>
+        <div id="grid" class="grid-plantio"></div>
+        <button class="btn-start" style="margin-top: 25px;" onclick="location.reload()">REINICIAR SISTEMA</button>
+    </div>
+
+</div>
+
+<footer>
+    <div class="footer-content">
+        <h4 style="color: var(--neon-green); margin-top: 0; font-size: 1.1rem; letter-spacing: 1px;">🛠️ CRÉDITOS DE DESENVOLVIMENTO</h4>
+        <p style="margin: 5px 0; font-size: 0.95rem;"><strong>Desenvolvedor Principal:</strong> Construção da estrutura completa do código, design visual das abas e pesquisas técnicas detalhadas sobre o setor agrícola.</p>
+        <p style="margin: 5px 0; font-size: 0.95rem; color: var(--neon-blue);"><strong>Assistência de IA:</strong> Co-piloto no desenvolvimento de lógicas mais complexas do mini-game e polimento do layout pelo Gemini.</p>
+    </div>
+</footer>
+
+<script>
+    /* --- LÓGICA DO MENU DE ABAS --- */
+    function mudarAba(idAba) {
+        document.querySelectorAll('.menu-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+        
+        document.querySelectorAll('.extra-content').forEach(extra => extra.style.display = 'none');
+        document.querySelectorAll('.agro-btn-expandir').forEach(btn => btn.innerText = 'Ver Detalhes ↓');
+        
+        event.currentTarget.classList.add('active');
+        document.getElementById(idAba).classList.add('active');
+    }
+
+    /* --- LÓGICA DO BOTÃO DE EXPANSÃO DE TEXTO --- */
+    function toggleDados(idElemento) {
+        const divExtra = document.getElementById(idElemento);
+        const botao = event.currentTarget;
+        
+        if (divExtra.style.display === "block") {
+            divExtra.style.display = "none";
+            botao.innerText = "Ver Detalhes ↓";
+        } else {
+            divExtra.style.display = "block";
+            botao.innerText = "Recolher Detalhes ↑";
+        }
+    }
+
+    /* --- LÓGICA DE DADOS REAIS --- */
+    async function buscarCotacaoDolar() {
+        try {
+            const resposta = await fetch('https://economia.awesomeapi.com.br/last/USD-BRL');
+            const dados = await resposta.json();
+            document.getElementById('dolar-valor').innerText = `R$ ${parseFloat(dados.USDBRL.bid).toFixed(2)}`;
+        } catch (e) {
+            document.getElementById('dolar-valor').innerText = "Indisponível";
+        }
+    }
+    buscarCotacaoDolar();
+    setInterval(buscarCotacaoDolar, 60000);
+
+    // Mostra a estimativa da safra nacional acumulada do ano em tempo real
+    function atualizarProducao() {
+        const agora = new Date();
+        const inicioAno = new Date(agora.getFullYear(), 0, 1);
+        const milissegundosPassados = agora - inicioAno;
+        const segundosNoAno = Math.floor(milissegundosPassados / 1000);
+        
+        // Média de produção nacional estimada de grãos (~9.8 toneladas por segundo)
+        const producaoBaseAno = segundosNoAno * 9.84; 
+        
+        document.getElementById('prod-estimada').innerText = Math.floor(producaoBaseAno).toLocaleString('pt-BR') + " t";
+    }
+    atualizarProducao();
+    setInterval(atualizarProducao, 1000);
+
+    /* --- LÓGICA DO MINI-GAME --- */
+    let pontos = 0;
+    let vidas = 3;
+    let jogoAtivo = false;
+    let velocidade = 5;
+    let faseAtual = 1;
+    let seqCombo = 0;
+    let multiplicador = 1;
+    let temEscudo = false;
+
+    const gameArea = document.getElementById('game-area');
+    const colheitadeira = document.getElementById('colheitadeira');
+
+    gameArea.addEventListener('mousemove', (e) => {
+        if (!jogoAtivo) return;
+        const rect = gameArea.getBoundingClientRect();
+        let x = e.clientX - rect.left - 45;
+        if (x < 0) x = 0;
+        if (x > rect.width - 90) x = rect.width - 90;
+        colheitadeira.style.left = x + 'px';
+    });
+
+    function prepararJogo() {
+        document.getElementById('start-btn').style.display = 'none';
+        jogoAtivo = true;
+        loopJogo();
+    }
+
+    function loopJogo() {
+        if (!jogoAtivo) return;
+        
+        if (Math.random() < 0.08 + (faseAtual * 0.01)) {
+            const rand = Math.random();
+            let tipo = 'semente';
+            
+            if (rand > 0.78) tipo = 'praga';
+            else if (rand > 0.68) tipo = 'super-soja';
+            else if (rand > 0.63) tipo = 'drone-escudo';
+
+            criarItem(tipo);
+        }
+        setTimeout(loopJogo, 100);
+    }
+
+    function criarItem(tipo) {
+        const item = document.createElement('div');
+        item.className = tipo;
+        item.style.left = Math.random() * (gameArea.offsetWidth - 25) + 'px';
+        item.style.top = '-30px';
+        gameArea.appendChild(item);
+
+        let cair = setInterval(() => {
+            if (!jogoAtivo) { clearInterval(cair); item.remove(); return; }
+            let topo = parseFloat(item.style.top);
+            item.style.top = (topo + velocidade) + 'px';
+
+            const iRect = item.getBoundingClientRect();
+            const cRect = colheitadeira.getBoundingClientRect();
+
+            if (iRect.bottom >= cRect.top && iRect.right >= cRect.left && iRect.left <= cRect.right) {
+                processarColisao(tipo);
+                clearInterval(cair);
+                item.remove();
+            }
+
+            if (topo > gameArea.offsetHeight) {
+                if (tipo === 'semente' || tipo === 'super-soja') {
+                    quebrarCombo();
+                    perderVida();
+                }
+                clearInterval(cair);
+                item.remove();
+            }
+        }, 20);
+    }
+
+    function processarColisao(tipo) {
+        if (tipo === 'semente') {
+            aumentarCombo();
+            adicionarPontos(1 * multiplicador);
+        } 
+        else if (tipo === 'super-soja') {
+            aumentarCombo();
+            adicionarPontos(5 * multiplicador);
+        } 
+        else if (tipo === 'drone-escudo') {
+            ativarEscudo();
+        } 
+        else if (tipo === 'praga') {
+            if (temEscudo) {
+                quebrarEscudo();
+                quebrarCombo();
+            } else {
+                quebrarCombo();
+                perderVida();
+            }
+        }
+    }
+
+    function aumentarCombo() {
+        seqCombo++;
+        if (seqCombo > 10) multiplicador = 4;
+        else if (seqCombo > 5) multiplicador = 3;
+        else if (seqCombo > 2) multiplicador = 2;
+        document.getElementById('combo').innerText = `x${multiplicador}`;
+    }
+
+    function quebrarCombo() {
+        seqCombo = 0;
+        multiplicador = 1;
+        document.getElementById('combo').innerText = `x${multiplicador}`;
+    }
+
+    function adicionarPontos(qtd) {
+        pontos += qtd;
+        document.getElementById('pontos').innerText = pontos;
+        verificarFase();
+    }
+
+    function ativarEscudo() {
+        temEscudo = true;
+        colheitadeira.classList.add('escudo-ativo');
+    }
+
+    function quebrarEscudo() {
+        temEscudo = false;
+        colheitadeira.classList.remove('escudo-ativo');
+    }
+
+    function perderVida() {
+        vidas--;
+        document.getElementById('vidas').innerText = "❤️".repeat(vidas) || "❌";
+        if (vidas <= 0) finalizarJogo();
+    }
+
+    function verificarFase() {
+        let novaFase = Math.floor(pontos / 60) + 1;
+        if (novaFase > faseAtual) {
+            faseAtual = novaFase;
+            velocidade += 1.3;
+            document.getElementById('fase').innerText = faseAtual;
+            
+            if (faseAtual === 2) gameArea.style.boxShadow = "inset 0 0 30px rgba(0, 229, 255, 0.3)";
+            if (faseAtual === 3) gameArea.style.boxShadow = "inset 0 0 30px rgba(255, 193, 7, 0.3)";
+            if (faseAtual >= 4) gameArea.style.boxShadow = "inset 0 0 40px rgba(230, 64, 251, 0.4)";
+        }
+    }
+
+    function finalizarJogo() {
+        jogoAtivo = false;
+        document.getElementById('game-ui').style.display = 'none';
+        document.getElementById('mapa-final').style.display = 'block';
+        document.getElementById('msg-final').innerText = `Sistema Finalizado na Fase ${faseAtual}. Total de créditos obtidos: ${pontos}`;
+        
+        const grid = document.getElementById('grid');
+        for (let i = 0; i < Math.min(pontos, 250); i++) {
+            const p = document.createElement('div');
+            p.className = 'ponto-verde';
+            grid.appendChild(p);
+        }
+    }
+</script>
+
+</body>
+</html>
